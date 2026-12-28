@@ -12,13 +12,13 @@
 
 import { getTTSAudio } from "./openaiService.js";
 import ffmpeg from "fluent-ffmpeg";
-import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
+import ffmpegStatic from "ffmpeg-static";
 import fs from "fs";
 import path from "path";
 import os from "os";
 
-// Set path ffmpeg dari installer
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
+// Set path ffmpeg dari ffmpeg-static (kompatibel Windows & Linux)
+ffmpeg.setFfmpegPath(ffmpegStatic);
 
 /**
  * Convert buffer MP3 menjadi buffer OGG/Opus.
