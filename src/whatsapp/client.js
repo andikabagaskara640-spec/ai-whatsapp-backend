@@ -6,11 +6,14 @@ import makeWASocket, {
 } from "@whiskeysockets/baileys";
 import { Boom } from "@hapi/boom";
 import qrcode from "qrcode-terminal";
+import QRCode from "qrcode";
 import { handleTextMessage, handleVoiceNote } from "../handlers/messageHandler.js";
 import { handleIncomingCall } from "../handlers/callHandler.js";
 import { updateOwnerActivity } from "../services/activityService.js";
 
 let sock = null;
+let lastQR = null;        // Simpan QR string terakhir
+let waStatus = "disconnected"; // Status koneksi WhatsApp
 
 /**
  * Inisialisasi koneksi WhatsApp via Baileys.
@@ -35,13 +38,17 @@ export async function startWhatsAppClient() {
     const { connection, lastDisconnect, qr } = update;
 
     if (qr) {
+      lastQR = qr;
+      waStatus = "qr_pending";
       console.log("\n[WhatsApp] Scan QR code di bawah dengan WhatsApp kamu:\n");
       qrcode.generate(qr, { small: true });
+      console.log("\n[WhatsApp] Atau buka browser: http://localhost:3000/qr\n");
     }
 
     if (connection === "close") {
       const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
       const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
+      waStatus = "disconnected";
       console.log(`[WhatsApp] Koneksi terputus. Status: ${statusCode}`);
       if (shouldReconnect) {
         console.log("[WhatsApp] Mencoba reconnect...");
@@ -52,6 +59,8 @@ export async function startWhatsAppClient() {
     }
 
     if (connection === "open") {
+      lastQR = null;
+      waStatus = "connected";
       console.log("[WhatsApp] ✅ Terhubung ke WhatsApp!");
     }
   });
@@ -118,4 +127,26 @@ export async function startWhatsAppClient() {
  */
 export function getSocket() {
   return sock;
+}
+
+/**
+ * Ambil QR code terakhir dalam bentuk base64 image.
+ * Dipakai untuk endpoint /qr di browser.
+ */
+export async function getQRCodeImage() {
+  if (!lastQR) return null;
+  try {
+    const qrImage = await QRCode.toDataURL(lastQR);
+    return qrImage;
+  } catch (err) {
+    console.error("[WhatsApp] Gagal generate QR image:", err.message);
+    return null;
+  }
+}
+
+/**
+ * Ambil status koneksi WhatsApp.
+ */
+export function getWAStatus() {
+  return waStatus;
 }
