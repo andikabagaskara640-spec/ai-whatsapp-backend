@@ -1,13 +1,6 @@
 # Environment
 .env
 
-# Node
-node_modules/
-npm-debug.log*
-
-# WhatsApp session (jangan di-commit, berisi credentials)
-auth_info_baileys/
-
 # Logs
 *.log
 logs/
@@ -15,6 +8,9 @@ logs/
 # Temp files
 tmp/
 *.tmp
+
+# WhatsApp session (jangan di-commit, berisi credentials)
+auth_info_baileys/
 
 # OS
 .DS_Store
