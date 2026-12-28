@@ -1,0 +1,21 @@
+# Environment
+.env
+
+# Node
+node_modules/
+npm-debug.log*
+
+# WhatsApp session (jangan di-commit, berisi credentials)
+auth_info_baileys/
+
+# Logs
+*.log
+logs/
+
+# Temp files
+tmp/
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

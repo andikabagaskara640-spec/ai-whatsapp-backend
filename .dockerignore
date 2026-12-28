@@ -1,0 +1,7 @@
+# Jangan masukkan ke Docker image
+node_modules/
+.env
+auth_info_baileys/
+*.log
+.git/
+.gitignore

@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: ai-whatsapp-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      # Persist session WhatsApp agar tidak scan QR ulang setiap restart
+      - ./auth_info_baileys:/app/auth_info_baileys
